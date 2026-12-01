@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://noir-studio.pages.dev/sitemap.xml

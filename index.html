@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>NOIR® — Digital Creative Studio | Web Design & Development</title>
+
+  <meta
+    name="description"
+    content="NOIR® is an independent digital creative studio from Bangladesh, creating modern websites, distinctive brand identities and digital experiences for businesses worldwide."
+  >
+
+  <meta name="author" content="NOIR Studio">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#090909">
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:site_name" content="NOIR Studio">
+  <meta property="og:title" content="NOIR® — Digital Creative Studio">
+  <meta
+    property="og:description"
+    content="We make digital matter. Independent creative studio building modern websites and meaningful digital experiences worldwide."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+
+  <!-- TWITTER / X -->
+  <meta name="twitter:card" content="summary">
+  <meta
+    name="twitter:title"
+    content="NOIR® — Digital Creative Studio"
+  >
+  <meta
+    name="twitter:description"
+    content="We make digital matter. Independent creative studio from Bangladesh."
+  >
+
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <span>NOIR<span class="dot">.</span></span>
+    <div class="load-line"></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="custom-cursor" id="customCursor"></div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+
+    <a href="#home" class="logo">
+      NOIR<span>®</span>
+    </a>
+
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-btn">
+      Let's Talk ↗
+    </a>
+
+    <button
+      class="menu-btn"
+      id="menuBtn"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+    >
+      ☰
+    </button>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+      <div class="hero-top">
+        <span>INDEPENDENT DIGITAL STUDIO</span>
+        <span>BANGLADESH · WORLDWIDE</span>
+      </div>
+
+      <h1>
+        WE MAKE<br>
+        <span class="outline">DIGITAL</span><br>
+        MATTER<span class="dot">.</span>
+      </h1>
+
+      <div class="hero-bottom">
+
+        <p>
+          We craft meaningful digital experiences
+          through design, technology and creativity.
+        </p>
+
+        <a href="#work" class="circle-btn">
+          EXPLORE<br>OUR WORK ↘
+        </a>
+
+      </div>
+
+      <div class="hero-index">01 / 05</div>
+
+    </section>
+
+
+    <!-- INTRO -->
+    <section class="intro reveal" id="about">
+
+      <span class="eyebrow">01 — WHO WE ARE</span>
+
+      <h2>
+        Less ordinary.<br>
+        More <span>extraordinary.</span>
+      </h2>
+
+      <p>
+        NOIR is an independent digital creative studio
+        from Bangladesh, focused on building meaningful
+        websites and digital experiences for ambitious
+        businesses and individuals worldwide.
+      </p>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="services reveal" id="services">
+
+      <span class="eyebrow">02 — WHAT WE DO</span>
+
+      <h2>
+        Our expertise<span class="dot">.</span>
+      </h2>
+
+      <div class="service-list">
+
+        <button class="service"
+          data-service="design"
+          aria-expanded="false">
+          <span>01</span>
+          <strong>Web Design</strong>
+          <span class="service-icon">+</span>
+        </button>
+
+        <div class="service-detail" id="detail-design">
+          <p>
+            We create modern, intuitive and visually engaging
+            website experiences designed around your brand
+            and audience.
+          </p>
+          <span>UI DESIGN · UX DESIGN · RESPONSIVE LAYOUT</span>
+        </div>
+
+
+        <button class="service"
+          data-service="development"
+          aria-expanded="false">
+          <span>02</span>
+          <strong>Web Development</strong>
+          <span class="service-icon">+</span>
+        </button>
+
+        <div class="service-detail" id="detail-development">
+          <p>
+            We transform creative concepts into responsive,
+            accessible and functional websites using modern
+            web technologies.
+          </p>
+          <span>HTML · CSS · JAVASCRIPT · RESPONSIVE WEB</span>
+        </div>
+
+
+        <button class="service"
+          data-service="branding"
+          aria-expanded="false">
+          <span>03</span>
+          <strong>Brand Identity</strong>
+          <span class="service-icon">+</span>
+        </button>
+
+        <div class="service-detail" id="detail-branding">
+          <p>
+            We develop distinctive visual identities that
+            help businesses communicate their personality
+            consistently.
+          </p>
+          <span>VISUAL IDENTITY · TYPOGRAPHY · ART DIRECTION</span>
+        </div>
+
+
+        <button class="service"
+          data-service="experience"
+          aria-expanded="false">
+          <span>04</span>
+          <strong>Digital Experience</strong>
+          <span class="service-icon">+</span>
+        </button>
+
+        <div class="service-detail" id="detail-experience">
+          <p>
+            We combine motion, interaction and thoughtful
+            design to create memorable digital experiences.
+          </p>
+          <span>INTERACTION · ANIMATION · DIGITAL STORYTELLING</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SELECTED WORK -->
+    <section class="work reveal" id="work">
+
+      <span class="eyebrow">03 — SELECTED WORK</span>
+
+      <h2>
+        Selected projects<span class="dot">.</span>
+      </h2>
+
+      <div class="projects">
+
+        <article class="project">
+
+          <button class="project-art art-one"
+            data-project="forme">
+
+            <span class="art-label">01 / E-COMMERCE</span>
+
+            <span class="art-center">
+              FORM<br>
+              <i>FOLLOWS</i><br>
+              FUNCTION.
+            </span>
+
+            <span class="view-project">
+              VIEW PROJECT ↗
+            </span>
+
+          </button>
+
+          <div class="project-info">
+            <h3>FORME®</h3>
+            <span>Digital Store ↗</span>
+          </div>
+
+        </article>
+
+
+        <article class="project">
+
+          <button class="project-art art-two"
+            data-project="mono">
+
+            <span class="art-label">02 / CREATIVE STUDIO</span>
+
+            <span class="art-center">
+              CREATE<br>
+              WITHOUT<br>
+              LIMITS.
+            </span>
+
+            <span class="view-project">
+              VIEW PROJECT ↗
+            </span>
+
+          </button>
+
+          <div class="project-info">
+            <h3>MONO STUDIO</h3>
+            <span>Brand Experience ↗</span>
+          </div>
+
+        </article>
+
+
+        <article class="project">
+
+          <button class="project-art art-three"
+            data-project="atelier">
+
+            <span class="art-label">03 / ARCHITECTURE</span>
+
+            <span class="art-center">
+              SPACE<br>
+              IN<br>
+              FORM.
+            </span>
+
+            <span class="view-project">
+              VIEW PROJECT ↗
+            </span>
+
+          </button>
+
+          <div class="project-info">
+            <h3>ATELIER</h3>
+            <span>Architecture ↗</span>
+          </div>
+
+        </article>
+
+      </div>
+
+      <p class="demo-note">
+        Concept projects · Demonstration portfolio
+      </p>
+
+    </section>
+
+
+    <!-- PROCESS -->
+    <section class="process reveal" id="process">
+
+      <span class="eyebrow">04 — HOW WE WORK</span>
+
+      <h2>
+        From idea<br>
+        to <span>reality.</span>
+      </h2>
+
+      <div class="process-list">
+
+        <div class="process-item">
+          <span>01</span>
+          <div>
+            <h3>Discovery</h3>
+            <p>
+              Understanding your business, goals,
+              audience and project requirements.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-item">
+          <span>02</span>
+          <div>
+            <h3>Design</h3>
+            <p>
+              Creating a visual direction and
+              thoughtful user experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-item">
+          <span>03</span>
+          <div>
+            <h3>Development</h3>
+            <p>
+              Turning the approved design into
+              a responsive working website.
+            </p>
+          </div>
+        </div>
+
+        <div class="process-item">
+          <span>04</span>
+          <div>
+            <h3>Delivery</h3>
+            <p>
+              Testing, final review and website
+              handover.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- GLOBAL REACH -->
+    <section class="global reveal">
+
+      <span class="eyebrow">05 — OUR REACH</span>
+
+      <h2>
+        Local roots.<br>
+        <span>Global vision.</span>
+      </h2>
+
+      <p>
+        Based in Bangladesh. Open to creative
+        opportunities and digital projects worldwide.
+      </p>
+
+      <div class="global-cards">
+
+        <div class="global-card">
+          <span>01 / LOCAL</span>
+          <h3>Bangladesh</h3>
+          <p>Working with businesses and individuals across Bangladesh.</p>
+          <span>BDT · BANGLA / ENGLISH</span>
+        </div>
+
+        <div class="global-card">
+          <span>02 / GLOBAL</span>
+          <h3>Worldwide</h3>
+          <p>Connecting with international clients through digital collaboration.</p>
+          <span>GLOBAL · ENGLISH</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact reveal" id="contact">
+
+      <span class="eyebrow">06 — HAVE A PROJECT?</span>
+
+      <h2>
+        Let's make<br>
+        something <span>great.</span>
+      </h2>
+
+      <p class="contact-intro">
+        Have an idea? Tell us about your project.
+        Let's explore what we can create together.
+      </p>
+
+      <form id="contactForm">
+
+        <label for="name">YOUR NAME</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Your name"
+          autocomplete="name"
+          required
+        >
+
+        <label for="email">YOUR EMAIL</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="market">YOUR LOCATION</label>
+
+        <select id="market" name="market" required>
+          <option value="">Select your market</option>
+          <option value="Bangladesh">Bangladesh</option>
+          <option value="International">International</option>
+        </select>
+
+        <label for="message">YOUR MESSAGE</label>
+
+        <textarea
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="Tell us about your project..."
+          required
+        ></textarea>
+
+        <button type="submit" class="contact-btn">
+          SEND INQUIRY ↗
+        </button>
+
+        <p class="form-note" id="formNote">
+          We'll get back to you about your project.
+        </p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a href="#home" class="logo">
+      NOIR<span>®</span>
+    </a>
+
+    <p>
+      Independent by design. Creative by nature.
+    </p>
+
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <span>© <span id="currentYear">2026</span> NOIR STUDIO</span>
+
+    <span class="footer-location">
+      BANGLADESH · WORLDWIDE
+    </span>
+
+  </footer>
+
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div
+    class="modal"
+    id="projectModal"
+    aria-hidden="true"
+  >
+
+    <div class="modal-panel">
+
+      <button
+        class="modal-close"
+        id="modalClose"
+        aria-label="Close"
+      >
+        ✕
+      </button>
+
+      <span class="eyebrow" id="modalCategory">
+        PROJECT DETAILS
+      </span>
+
+      <h2 id="modalTitle">FORME®</h2>
+
+      <p id="modalDescription"></p>
+
+      <div class="modal-tags" id="modalTags"></div>
+
+      <p class="demo-note">
+        Concept project — created for demonstration purposes.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
