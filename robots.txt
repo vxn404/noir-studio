@@ -2,4 +2,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://noir-studio.pages.dev/sitemap.xml
+Sitemap: https://noirworks.pages.dev/sitemap.xml
+
