@@ -26,3 +26,11 @@
 /* Service cards are interactive shortcuts to the project enquiry form. */
 .service-row[role="link"]{cursor:pointer}
 .service-row[role="link"]:focus-visible{outline:2px solid var(--violet);outline-offset:5px}
+
+/* Original portfolio artwork previews */
+.work-visual{isolation:isolate;background:#171020}
+.work-preview{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .5s}
+.work-visual::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,6,12,.34),transparent 26%,transparent 70%,rgba(8,6,12,.42));pointer-events:none}
+.work-visual:hover .work-preview{transform:scale(1.035);filter:saturate(1.08)}
+.visual-top,.visual-bottom{z-index:2;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+@media(max-width:650px){.work-large .work-visual{height:300px}.work-visual{height:260px}}
