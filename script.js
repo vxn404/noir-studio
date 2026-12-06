@@ -47,3 +47,29 @@ $("#contactForm")?.addEventListener("submit",e=>{
 $$(".faq-list details").forEach(d=>d.addEventListener("toggle",()=>{
   if(d.open)$$(".faq-list details").filter(x=>x!==d).forEach(x=>x.open=false);
 }));
+
+ 
+// Make each service card an actionable shortcut to the contact form.
+const serviceRows=$$(".service-row");
+const projectTypeSelect=$("#projectType");
+function openServiceEnquiry(row){
+  const service=row.dataset.service;
+  if(projectTypeSelect){
+    const option=[...projectTypeSelect.options].find(o=>o.text.trim().toLowerCase()===service.toLowerCase());
+    if(option)projectTypeSelect.value=option.value;
+  }
+  const contact=$("#contact");
+  if(contact){
+    contact.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
+    history.replaceState(null,"","#contact");
+  }
+}
+serviceRows.forEach(row=>{
+  row.addEventListener("click",()=>openServiceEnquiry(row));
+  row.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){
+      e.preventDefault();
+      openServiceEnquiry(row);
+    }
+  });
+});
