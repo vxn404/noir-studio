@@ -16,3 +16,9 @@
 @media(prefers-reduced-motion:reduce){
   .ticker-track{animation:none}
 }
+
+/* Expanded creative services */
+.symbol-media{background:linear-gradient(140deg,#261638,#100d17)}
+.symbol-media>span{position:relative;z-index:2;width:42px;height:42px;border:1px solid rgba(211,184,244,.65);border-radius:50%;display:grid;place-items:center;padding-left:3px;color:#e0cafa;font-size:17px}
+.symbol-media i{position:absolute;width:76px;height:76px;border:1px solid rgba(189,144,235,.28);border-radius:50%;animation:orbit 16s linear infinite}
+.symbol-media i:last-child{width:96px;height:96px;border-style:dashed;animation-direction:reverse}
