@@ -3,12 +3,26 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08070c">
-<meta name="description" content="NOIR is an independent digital creative studio crafting expressive websites, social media visuals and creator graphics.">
+<meta name="description" content="NOIR is an independent digital creative studio from Bangladesh, creating thoughtful websites, social media visuals and creator graphics.">
+<meta name="author" content="NOIR Studio">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://noirworks.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIR Studio">
+<meta property="og:title" content="NOIR® — Digital Creative Studio">
+<meta property="og:description" content="Distinctive visuals. Thoughtful websites. Digital experiences built with intention.">
+<meta property="og:url" content="https://noirworks.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NOIR® — Digital Creative Studio">
+<meta name="twitter:description" content="Distinctive visuals. Thoughtful websites. Digital experiences built with intention.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>NOIR® — Digital Creative Studio</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 <div class="loader" id="loader"><div class="loader-mark">N<span>.</span></div><div class="loader-track"><i></i></div><small>INDEPENDENT DIGITAL STUDIO</small></div>
 <div class="progress" id="progress"></div><div class="pointer-glow" id="pointerGlow"></div>
 <header class="site-header">
@@ -17,7 +31,7 @@
 <a class="header-cta" href="#contact">Start a project <span>↗</span></a>
 <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
 </header>
-<main id="top">
+<main id="main-content">
 <section class="hero">
 <div class="hero-grid"></div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
 <div class="hero-kicker"><span class="live-dot"></span> INDEPENDENT CREATIVE STUDIO <span class="kicker-line"></span> DHAKA / WORLDWIDE</div>
@@ -83,5 +97,6 @@
 <form id="contactForm"><label for="clientName">YOUR NAME</label><input id="clientName" name="name" placeholder="Name" required><label for="clientEmail">EMAIL ADDRESS</label><input id="clientEmail" name="email" type="email" placeholder="you@example.com" required><label for="projectType">WHAT DO YOU NEED?</label><select id="projectType" name="type" required><option value="">Choose a service</option><option>Website design & development</option><option>Social media design</option><option>YouTube thumbnails / creator graphics</option><option>Something else</option></select><label for="projectMessage">A LITTLE ABOUT YOUR PROJECT</label><textarea id="projectMessage" name="message" rows="4" placeholder="Goals, timeline, references..." required></textarea><button type="submit" class="form-submit">SEND PROJECT BRIEF <span>↗</span></button><p id="formNote">Your email app will open with your brief ready to send.</p></form></div></section>
 </main>
 <footer class="footer"><a class="brand footer-brand" href="#top">N<span>OIR</span><sup>®</sup></a><p>Independent digital studio.<br>Made with intention in Bangladesh.</p><div class="footer-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div><span class="copyright">© <span id="year"></span> NOIR STUDIO</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
-<script src="script.js"></script>
+<script src="script.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NOIR Studio","url":"https://noirworks.pages.dev/","email":"hey.noirstudio@gmail.com","description":"Independent digital creative studio creating websites, social media visuals and creator graphics.","address":{"@type":"PostalAddress","addressCountry":"BD"}}</script>
 </body></html>
