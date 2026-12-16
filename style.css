@@ -123,3 +123,12 @@ body{background:var(--paper);color:var(--ink);font-family:"Manrope",sans-serif}
  .hero{min-height:0;min-height:auto}
  .hero-bottom{margin-top:20px}
 }
+
+/* Custom NOIR monogram — restrained gothic geometry. */
+.brand,.footer-brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:0}
+.noir-mark{width:25px;height:29px;flex:0 0 auto;color:#c5b9b5;filter:drop-shadow(0 2px 5px rgba(135,50,71,.22));transition:transform .45s ease,color .3s ease}
+.brand:hover .noir-mark,.footer-brand:hover .noir-mark{transform:translateY(-2px) rotate(-4deg);color:#e0c9ca}
+.brand-word{font-family:"Cinzel",serif;font-size:25px;font-weight:700;letter-spacing:.075em;color:#e8e3df}
+.footer-brand .noir-mark{width:22px;height:25px}
+.footer-brand .brand-word{font-size:21px}
+@media(max-width:640px){.brand{gap:8px}.brand .noir-mark{width:23px;height:27px}.brand-word{font-size:23px}}
