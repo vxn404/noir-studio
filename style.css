@@ -279,3 +279,6 @@ button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
  .path-main{animation:none!important;stroke-dashoffset:0}
  .hero-visual{transition:none!important;transform:translateY(-50%)!important}
 }
+/* Keep the signature sculpture vertically centered while it reveals and responds. */
+.motion-ready .hero-visual[data-motion]{transform:translate3d(0,calc(-50% + 34px),0)}
+.motion-ready .hero-visual[data-motion].is-visible{transform:translate3d(0,-50%,0)}
