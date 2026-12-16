@@ -115,3 +115,11 @@ body{background:var(--paper);color:var(--ink);font-family:"Manrope",sans-serif}
  .section-meta span:last-child{color:#bd8c95}
 }
 @media(prefers-reduced-motion:reduce){.art-flower{animation:none}}
+
+/* Tighten the hero: remove the viewport-sized dead zone below the artwork. */
+.hero{min-height:0;min-height:auto}
+.hero-bottom{margin-top:24px}
+@media(max-width:640px){
+ .hero{min-height:0;min-height:auto}
+ .hero-bottom{margin-top:20px}
+}
