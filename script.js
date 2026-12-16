@@ -98,13 +98,13 @@ if(heroVisual&&!reduceMotion&&window.matchMedia("(pointer:fine)").matches){
   px=((event.clientX-rect.left)/rect.width-.5)*2;
   py=((event.clientY-rect.top)/rect.height-.5)*2;
   if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{
-   heroVisual.style.transform="translate3d("+(-50+py*1.5)+"px,"+(-50+py*1.5)+"px,0) rotateX("+(-py*3)+"deg) rotateY("+(px*4)+"deg)";
+   heroVisual.style.transform="translate3d(0,-50%,0) rotateX("+(-py*3)+"deg) rotateY("+(px*4)+"deg)";
    heroVisual.style.translate=(px*7)+"px "+(py*7)+"px";
    pointerFrame=0;
   });
  });
  heroSection?.addEventListener("pointerleave",()=>{
-  heroVisual.style.transform="translateY(-50%)";
+  heroVisual.style.transform="translate3d(0,-50%,0)";
   heroVisual.style.translate="0 0";
  });
 }
