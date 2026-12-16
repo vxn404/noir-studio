@@ -1,110 +1,59 @@
-const $=(s,p=document)=>p.querySelector(s);
-const $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
 const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const loader=$("#loader");
-const hideLoader=()=>loader?.classList.add("hide");
-if(document.readyState==="complete")setTimeout(hideLoader,reduceMotion?0:450);
-else window.addEventListener("load",()=>setTimeout(hideLoader,reduceMotion?0:650),{once:true});
-window.setTimeout(hideLoader,2600);
+const loader=$("#loader"),hideLoader=()=>loader?.classList.add("hide");
+if(document.readyState==="complete")setTimeout(hideLoader,reduceMotion?0:500);
+else window.addEventListener("load",()=>setTimeout(hideLoader,reduceMotion?0:750),{once:true});
+setTimeout(hideLoader,3000);
 const year=$("#year");if(year)year.textContent=new Date().getFullYear();
 
-const nav=$("#mainNav"),toggle=$("#menuToggle");
-function closeMenu(){nav?.classList.remove("open");toggle?.classList.remove("active");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open menu")}
-toggle?.addEventListener("click",()=>{
- const open=nav.classList.toggle("open");
- toggle.classList.toggle("active",open);
- toggle.setAttribute("aria-expanded",String(open));
- toggle.setAttribute("aria-label",open?"Close menu":"Open menu");
-});
-$$("a",nav).forEach(a=>a.addEventListener("click",closeMenu));
-window.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
-window.addEventListener("resize",()=>{if(innerWidth>650)closeMenu()},{passive:true});
+// Mobile navigation: opens as a full-width editorial panel.
+const nav=$("#nav"),menu=$("#menuToggle");
+function closeMenu(){nav?.classList.remove("open");menu?.classList.remove("active");menu?.setAttribute("aria-expanded","false");menu?.setAttribute("aria-label","Open menu")}
+menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.classList.toggle("active",open);menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close menu":"Open menu")});
+$$("a",nav).forEach(link=>link.addEventListener("click",closeMenu));
+window.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu()});
+window.addEventListener("resize",()=>{if(innerWidth>680)closeMenu()},{passive:true});
 
-const progress=$("#progress");
-let scrollTick=false;
-function updateScroll(){
- const max=document.documentElement.scrollHeight-window.innerHeight;
- if(progress)progress.style.width=(max>0?window.scrollY/max*100:0)+"%";
- scrollTick=false;
+// Scroll progress is calculated without doing layout work on every scroll event.
+const progress=$("#progress");let scrollQueued=false;
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=(max>0?scrollY/max*100:0)+"%";scrollQueued=false}
+window.addEventListener("scroll",()=>{if(!scrollQueued){requestAnimationFrame(updateProgress);scrollQueued=true}},{passive:true});updateProgress();
+
+// Staggered reveals give each section a consistent motion rhythm.
+const revealTargets=$$(".section-label,.signal-heading,.signal-copy,.signal-meta,.services-intro,.capability,.work-intro,.project,.project-disclaimer,.manifesto-top,.manifesto>p,.manifesto-bottom,.approach-layout>h2,.steps article,.contact-title,.contact-aside,#contactForm,.footer>*");
+if(!reduceMotion&&"IntersectionObserver"in window){
+ revealTargets.forEach((el,index)=>{el.classList.add("will-reveal");el.style.setProperty("--reveal-delay",Math.min(index%4,3)*75+"ms")});
+ const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("revealed");revealObserver.unobserve(entry.target)}}),{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+ revealTargets.forEach(el=>revealObserver.observe(el));
 }
-window.addEventListener("scroll",()=>{if(!scrollTick){requestAnimationFrame(updateScroll);scrollTick=true}},{passive:true});
-updateScroll();
 
-// One consistent motion language animates every meaningful page element as it enters view.
-const motionItems=$$("[data-motion]");
-document.body.classList.add("motion-ready");
-if(reduceMotion||!("IntersectionObserver"in window)){
- motionItems.forEach(el=>el.classList.add("is-visible"));
-}else{
- const motionObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    entry.target.classList.add("is-visible");
-    motionObserver.unobserve(entry.target);
-   }
+// A quiet cursor light and a responsive sculpture: the object follows the pointer.
+const glow=$("#cursorGlow"),object=$("#heroObject");
+if(!reduceMotion&&matchMedia("(pointer:fine)").matches){
+ let frame=0,mx=0,my=0;
+ document.addEventListener("pointermove",event=>{
+  mx=event.clientX;my=event.clientY;
+  if(glow){glow.style.left=mx+"px";glow.style.top=my+"px";glow.style.opacity=".8"}
+  if(object&&!frame)frame=requestAnimationFrame(()=>{
+   const rect=object.getBoundingClientRect(),x=(mx-(rect.left+rect.width/2))/(rect.width/2),y=(my-(rect.top+rect.height/2))/(rect.height/2);
+   object.style.transform="perspective(900px) rotateY("+x*4+"deg) rotateX("+(-y*4)+"deg) translate3d("+x*5+"px,"+y*5+"px,0)";
+   frame=0;
   });
- },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
- motionItems.forEach(el=>motionObserver.observe(el));
-}
-
-// Active navigation follows the section currently in view.
-const navLinks=$$(".main-nav a");
-const sections=navLinks.map(a=>$(a.getAttribute("href"))).filter(Boolean);
-if("IntersectionObserver"in window){
- const sectionObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id));
-   }
-  });
- },{rootMargin:"-35% 0px -55% 0px"});
- sections.forEach(section=>sectionObserver.observe(section));
-}
-
-// Choosing a service preselects it in the enquiry form.
-const serviceSelect=$("#projectType");
-$$(".service-row").forEach(link=>{
- link.addEventListener("click",()=>{
-  const wanted=link.dataset.service;
-  if(serviceSelect){
-   const option=[...serviceSelect.options].find(item=>item.text.trim().toLowerCase()===wanted.toLowerCase());
-   if(option)serviceSelect.value=option.value;
-  }
  });
-});
+ document.addEventListener("pointerleave",()=>{if(glow)glow.style.opacity="0";if(object)object.style.transform=""});
+}
 
+// Service rows preselect the corresponding enquiry type.
+const serviceSelect=$("#projectType");
+$$(".capability").forEach(link=>link.addEventListener("click",()=>{const wanted=link.dataset.service;if(serviceSelect){const option=[...serviceSelect.options].find(item=>item.text.trim().toLowerCase()===wanted.toLowerCase());if(option)serviceSelect.value=option.value}}));
+
+// Contact form prepares an email; it does not send anything without the user's email app.
 $("#contactForm")?.addEventListener("submit",event=>{
- event.preventDefault();
- const form=event.currentTarget;
- const name=form.elements.namedItem("name").value.trim();
- const email=form.elements.namedItem("email").value.trim();
- const type=form.elements.namedItem("type").value;
- const message=form.elements.namedItem("message").value.trim();
- const note=$("#formNote");
+ event.preventDefault();const form=event.currentTarget;
+ const name=form.elements.namedItem("name").value.trim(),email=form.elements.namedItem("email").value.trim(),type=form.elements.namedItem("type").value,message=form.elements.namedItem("message").value.trim(),note=$("#formNote");
  if(!name||!email||!type||!message){if(note)note.textContent="Please complete every field.";return}
- const subject=encodeURIComponent("Project enquiry — NOIR");
- const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nService: "+type+"\n\nProject details:\n"+message);
+ const subject=encodeURIComponent("Project enquiry — NOIR Studio");
+ const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nProject: "+type+"\n\nThe idea:\n"+message);
  if(note)note.textContent="Opening your email app with the project brief…";
  window.location.href="mailto:hey.noirstudio@gmail.com?subject="+subject+"&body="+body;
 });
-
-// Subtle pointer parallax gives the NOIR signature sculpture a tactile response.
-const heroVisual=$("#heroVisual");
-if(heroVisual&&!reduceMotion&&window.matchMedia("(pointer:fine)").matches){
- const heroSection=$(".hero-signature");
- let pointerFrame=0,px=0,py=0;
- heroSection?.addEventListener("pointermove",event=>{
-  const rect=heroSection.getBoundingClientRect();
-  px=((event.clientX-rect.left)/rect.width-.5)*2;
-  py=((event.clientY-rect.top)/rect.height-.5)*2;
-  if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{
-   heroVisual.style.transform="translate3d(0,-50%,0) rotateX("+(-py*3)+"deg) rotateY("+(px*4)+"deg)";
-   heroVisual.style.translate=(px*7)+"px "+(py*7)+"px";
-   pointerFrame=0;
-  });
- });
- heroSection?.addEventListener("pointerleave",()=>{
-  heroVisual.style.transform="translate3d(0,-50%,0)";
-  heroVisual.style.translate="0 0";
- });
-}
