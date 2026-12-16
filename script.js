@@ -87,3 +87,24 @@ $("#contactForm")?.addEventListener("submit",event=>{
  if(note)note.textContent="Opening your email app with the project brief…";
  window.location.href="mailto:hey.noirstudio@gmail.com?subject="+subject+"&body="+body;
 });
+
+// Subtle pointer parallax gives the NOIR signature sculpture a tactile response.
+const heroVisual=$("#heroVisual");
+if(heroVisual&&!reduceMotion&&window.matchMedia("(pointer:fine)").matches){
+ const heroSection=$(".hero-signature");
+ let pointerFrame=0,px=0,py=0;
+ heroSection?.addEventListener("pointermove",event=>{
+  const rect=heroSection.getBoundingClientRect();
+  px=((event.clientX-rect.left)/rect.width-.5)*2;
+  py=((event.clientY-rect.top)/rect.height-.5)*2;
+  if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{
+   heroVisual.style.transform="translate3d("+(-50+py*1.5)+"px,"+(-50+py*1.5)+"px,0) rotateX("+(-py*3)+"deg) rotateY("+(px*4)+"deg)";
+   heroVisual.style.translate=(px*7)+"px "+(py*7)+"px";
+   pointerFrame=0;
+  });
+ });
+ heroSection?.addEventListener("pointerleave",()=>{
+  heroVisual.style.transform="translateY(-50%)";
+  heroVisual.style.translate="0 0";
+ });
+}
