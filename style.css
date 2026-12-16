@@ -201,3 +201,81 @@ button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
  .motion-ready [data-motion]{opacity:1;transform:none;filter:none}
  .field-grid,.field-orbit,.field-core,.field-core:before,.field-core:after,.field-cross{animation:none!important}
 }
+
+/* SIGNATURE HOMEPAGE — bespoke NOIR art direction */
+.hero-signature{min-height:calc(100svh - 78px);padding:32px 7% 25px;background:#080808}
+.hero-signature:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 48%,rgba(255,255,255,.075),transparent 38%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.018) 70%,transparent)}
+.hero-topline{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#777;font:8px var(--mono);letter-spacing:.16em;position:relative;z-index:4}
+.hero-topline span:last-child{display:flex;align-items:center;gap:10px}
+.hero-topline i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#eee;box-shadow:0 0 12px rgba(255,255,255,.7);animation:statusPulse 2s ease-in-out infinite}
+@keyframes statusPulse{50%{opacity:.3;box-shadow:0 0 2px #fff}}
+.hero-stage{position:relative;flex:1;display:flex;align-items:center;min-height:650px}
+.hero-copy{position:relative;z-index:3;width:75%;padding:65px 0 75px}
+.hero-kicker{display:flex;align-items:center;gap:10px;color:#999;font:9px var(--mono);letter-spacing:.2em;margin-bottom:30px}
+.kicker-mark{width:7px;height:7px;border:1px solid #eee;display:inline-block;transform:rotate(45deg)}
+.hero-signature h1{font:600 clamp(76px,11.5vw,166px)/.79 var(--display);letter-spacing:-.105em;max-width:1100px;position:relative}
+.hero-line{display:block;width:max-content;max-width:100%;white-space:nowrap}
+.hero-outline{color:transparent;-webkit-text-stroke:1px rgba(245,245,240,.72);padding-right:.12em}
+.hero-final{position:relative}
+.hero-dot{color:#888}
+.hero-description{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;width:min(690px,85%);margin-top:45px}
+.hero-description>p{max-width:315px;color:#aaa;font-size:13px;line-height:1.9}
+.hero-actions{display:flex;flex-direction:column;gap:13px;min-width:180px}
+.hero-primary,.hero-secondary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0;border-bottom:1px solid #777;font-size:10px;transition:padding .35s,border-color .35s,color .35s}
+.hero-primary span,.hero-secondary span{font-size:15px;transition:transform .35s}
+.hero-primary:hover,.hero-secondary:hover{padding-left:8px;border-color:#fff;color:#fff}
+.hero-primary:hover span,.hero-secondary:hover span{transform:translate(4px,-4px)}
+.hero-visual{position:absolute;z-index:1;width:min(55vw,700px);aspect-ratio:1;right:-3%;top:50%;transform:translateY(-50%);transform-style:preserve-3d;will-change:transform;transition:transform .3s ease-out;opacity:.9}
+.noir-sculpture{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sculpture-ring{fill:none;stroke:rgba(255,255,255,.18);stroke-width:.7;transform-origin:300px 300px}
+.ring-a{stroke-dasharray:2 9;animation:ringTurn 65s linear infinite}
+.ring-b{stroke:rgba(255,255,255,.1);stroke-dasharray:1 5;animation:ringTurn 48s linear infinite reverse}
+@keyframes ringTurn{to{transform:rotate(360deg)}}
+.sculpture-path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.path-shadow{stroke:rgba(255,255,255,.06);stroke-width:42;filter:blur(18px)}
+.path-main{stroke:url(#noirStroke);stroke-width:1.6;stroke-dasharray:1100;stroke-dashoffset:1100;animation:drawSculpture 2.4s .6s cubic-bezier(.2,.7,.2,1) forwards}
+.path-echo{stroke:rgba(255,255,255,.22);stroke-width:.7;stroke-dasharray:4 8;animation:echoDrift 16s linear infinite}
+@keyframes drawSculpture{to{stroke-dashoffset:0}}
+@keyframes echoDrift{to{stroke-dashoffset:-180}}
+.sculpture-line{stroke:rgba(255,255,255,.13);stroke-width:.7;stroke-dasharray:2 8}
+.sculpture-node{fill:#f4f4f0;filter:drop-shadow(0 0 7px rgba(255,255,255,.7));transform-box:fill-box;transform-origin:center;animation:nodeBeat 3s ease-in-out infinite}
+.node-two{animation-delay:1s}.node-three{animation-delay:2s}
+@keyframes nodeBeat{50%{opacity:.3;transform:scale(.55)}}
+.visual-orbit{position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;pointer-events:none}
+.orbit-outer{inset:2%;border-left-color:transparent;border-right-color:rgba(255,255,255,.3);animation:ringTurn 42s linear infinite}
+.orbit-inner{inset:16%;border-top-color:transparent;border-bottom-color:rgba(255,255,255,.24);animation:ringTurn 28s linear infinite reverse}
+.visual-coordinate{position:absolute;color:#888;font:8px var(--mono);letter-spacing:.16em}
+.coordinate-top{top:18%;right:4%}.coordinate-bottom{bottom:16%;left:1%}
+.visual-orbit-dot{position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;top:14%;left:25%;box-shadow:0 0 14px #fff;animation:orbitDot 12s linear infinite;transform-origin:170px 180px}
+@keyframes orbitDot{to{transform:rotate(360deg)}}
+.hero-signature .hero-bottomline{gap:16px;color:#777;font-size:8px}
+.hero-bottom-rule{height:1px;background:#343432;flex:1}
+.hero-signature .hero-bottomline span:last-child{margin-left:0}
+.main-nav a.active{color:#fff}
+.main-nav a.active:after{right:0}
+@media(max-width:1000px){
+ .hero-copy{width:85%}.hero-visual{right:-13%;opacity:.58;width:62vw}
+ .hero-signature h1{font-size:clamp(70px,11vw,130px)}
+}
+@media(max-width:650px){
+ .hero-signature{min-height:calc(100svh - 68px);padding:24px 7% 22px}
+ .hero-topline{font-size:6px;letter-spacing:.1em}.hero-topline span:last-child{gap:6px}
+ .hero-stage{min-height:calc(100svh - 145px);align-items:center}
+ .hero-copy{width:100%;padding:60px 0 95px}
+ .hero-kicker{font-size:7px;margin-bottom:24px}
+ .hero-signature h1{font-size:clamp(58px,13.2vw,88px);line-height:.9;letter-spacing:-.09em}
+ .hero-outline{-webkit-text-stroke:.8px rgba(245,245,240,.78)}
+ .hero-description{width:100%;display:block;margin-top:30px}
+ .hero-description>p{font-size:11px;max-width:260px}
+ .hero-actions{margin-top:20px;max-width:245px;gap:7px}
+ .hero-primary,.hero-secondary{font-size:9px;padding:9px 0}
+ .hero-visual{width:105vw;right:-39%;top:40%;opacity:.28}
+ .visual-coordinate{font-size:6px}
+ .hero-signature .hero-bottomline{font-size:6px;gap:9px}
+ .hero-signature .hero-bottomline span:last-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-topline i,.ring-a,.ring-b,.path-echo,.sculpture-node,.visual-orbit,.visual-orbit-dot{animation:none!important}
+ .path-main{animation:none!important;stroke-dashoffset:0}
+ .hero-visual{transition:none!important;transform:translateY(-50%)!important}
+}
