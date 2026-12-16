@@ -1,75 +1,89 @@
-const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
-const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=(s,p=document)=>p.querySelector(s);
+const $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const loader=$("#loader");
-function hideLoader(){loader?.classList.add("hide")}
-if(document.readyState==="complete") setTimeout(hideLoader,reduceMotion?0:250);
-else addEventListener("load",()=>setTimeout(hideLoader,reduceMotion?0:450),{once:true});
-setTimeout(hideLoader,3500);
-$("#year").textContent=new Date().getFullYear();
+const hideLoader=()=>loader?.classList.add("hide");
+if(document.readyState==="complete")setTimeout(hideLoader,reduceMotion?0:450);
+else window.addEventListener("load",()=>setTimeout(hideLoader,reduceMotion?0:650),{once:true});
+window.setTimeout(hideLoader,2600);
+const year=$("#year");if(year)year.textContent=new Date().getFullYear();
 
 const nav=$("#mainNav"),toggle=$("#menuToggle");
-function closeMenu(){nav?.classList.remove("open");toggle?.classList.remove("active");toggle?.setAttribute("aria-expanded","false")}
-toggle?.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.classList.toggle("active",open);toggle.setAttribute("aria-expanded",String(open))});
+function closeMenu(){nav?.classList.remove("open");toggle?.classList.remove("active");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open menu")}
+toggle?.addEventListener("click",()=>{
+ const open=nav.classList.toggle("open");
+ toggle.classList.toggle("active",open);
+ toggle.setAttribute("aria-expanded",String(open));
+ toggle.setAttribute("aria-label",open?"Close menu":"Open menu");
+});
 $$("a",nav).forEach(a=>a.addEventListener("click",closeMenu));
-addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
-addEventListener("resize",()=>{if(innerWidth>650)closeMenu()},{passive:true});
+window.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+window.addEventListener("resize",()=>{if(innerWidth>650)closeMenu()},{passive:true});
 
 const progress=$("#progress");
-function scrollProgress(){const max=document.documentElement.scrollHeight-innerHeight;if(progress)progress.style.width=(max>0?scrollY/max*100:0)+"%"}
-addEventListener("scroll",scrollProgress,{passive:true});scrollProgress();
+let scrollTick=false;
+function updateScroll(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ if(progress)progress.style.width=(max>0?window.scrollY/max*100:0)+"%";
+ scrollTick=false;
+}
+window.addEventListener("scroll",()=>{if(!scrollTick){requestAnimationFrame(updateScroll);scrollTick=true}},{passive:true});
+updateScroll();
 
-const revealTargets=$$("[data-reveal]");
-if("IntersectionObserver" in window&&!reduceMotion){
-  const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");revealObserver.unobserve(e.target)}}),{threshold:.1,rootMargin:"0px 0px -35px 0px"});
-  revealTargets.forEach(el=>revealObserver.observe(el));
-}else revealTargets.forEach(el=>el.classList.add("visible"));
-
-const glow=$("#pointerGlow");
-if(glow&&matchMedia("(pointer:fine)").matches&&!reduceMotion){
-  let raf=0,lastX=0,lastY=0;
-  addEventListener("pointermove",e=>{lastX=e.clientX;lastY=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{glow.style.left=lastX+"px";glow.style.top=lastY+"px";raf=0})},{passive:true});
+// One consistent motion language animates every meaningful page element as it enters view.
+const motionItems=$$("[data-motion]");
+document.body.classList.add("motion-ready");
+if(reduceMotion||!("IntersectionObserver"in window)){
+ motionItems.forEach(el=>el.classList.add("is-visible"));
+}else{
+ const motionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("is-visible");
+    motionObserver.unobserve(entry.target);
+   }
+  });
+ },{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+ motionItems.forEach(el=>motionObserver.observe(el));
 }
 
-$("#contactForm")?.addEventListener("submit",e=>{
-  e.preventDefault();
-  const f=e.currentTarget;
-  const name=f.elements.namedItem("name").value.trim();
-  const email=f.elements.namedItem("email").value.trim();
-  const type=f.elements.namedItem("type").value;
-  const message=f.elements.namedItem("message").value.trim();
-  if(!name||!email||!type||!message){$("#formNote").textContent="Please complete every field before sending.";return}
-  const subject=encodeURIComponent("Project enquiry — NOIR");
-  const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nService: "+type+"\n\nProject details:\n"+message);
-  $("#formNote").textContent="Opening your email app with your project brief…";
-  location.href="mailto:hey.noirstudio@gmail.com?subject="+subject+"&body="+body;
+// Active navigation follows the section currently in view.
+const navLinks=$$(".main-nav a");
+const sections=navLinks.map(a=>$(a.getAttribute("href"))).filter(Boolean);
+if("IntersectionObserver"in window){
+ const sectionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id));
+   }
+  });
+ },{rootMargin:"-35% 0px -55% 0px"});
+ sections.forEach(section=>sectionObserver.observe(section));
+}
+
+// Choosing a service preselects it in the enquiry form.
+const serviceSelect=$("#projectType");
+$$(".service-row").forEach(link=>{
+ link.addEventListener("click",()=>{
+  const wanted=link.dataset.service;
+  if(serviceSelect){
+   const option=[...serviceSelect.options].find(item=>item.text.trim().toLowerCase()===wanted.toLowerCase());
+   if(option)serviceSelect.value=option.value;
+  }
+ });
 });
 
-$$(".faq-list details").forEach(d=>d.addEventListener("toggle",()=>{
-  if(d.open)$$(".faq-list details").filter(x=>x!==d).forEach(x=>x.open=false);
-}));
-
- 
-// Make each service card an actionable shortcut to the contact form.
-const serviceRows=$$(".service-row");
-const projectTypeSelect=$("#projectType");
-function openServiceEnquiry(row){
-  const service=row.dataset.service;
-  if(projectTypeSelect){
-    const option=[...projectTypeSelect.options].find(o=>o.text.trim().toLowerCase()===service.toLowerCase());
-    if(option)projectTypeSelect.value=option.value;
-  }
-  const contact=$("#contact");
-  if(contact){
-    contact.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
-    history.replaceState(null,"","#contact");
-  }
-}
-serviceRows.forEach(row=>{
-  row.addEventListener("click",()=>openServiceEnquiry(row));
-  row.addEventListener("keydown",e=>{
-    if(e.key==="Enter"||e.key===" "){
-      e.preventDefault();
-      openServiceEnquiry(row);
-    }
-  });
+$("#contactForm")?.addEventListener("submit",event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ const name=form.elements.namedItem("name").value.trim();
+ const email=form.elements.namedItem("email").value.trim();
+ const type=form.elements.namedItem("type").value;
+ const message=form.elements.namedItem("message").value.trim();
+ const note=$("#formNote");
+ if(!name||!email||!type||!message){if(note)note.textContent="Please complete every field.";return}
+ const subject=encodeURIComponent("Project enquiry — NOIR");
+ const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nService: "+type+"\n\nProject details:\n"+message);
+ if(note)note.textContent="Opening your email app with the project brief…";
+ window.location.href="mailto:hey.noirstudio@gmail.com?subject="+subject+"&body="+body;
 });
